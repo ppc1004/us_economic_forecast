@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  models: read  # lets src/ai_summary.py call GitHub Models with GITHUB_TOKEN
 
 jobs:
   update-data:
@@ -99,6 +100,22 @@ jobs:
       - name: Forecast GDP growth
         continue-on-error: true
         run: python src/gdp_forecast.py
+
+      # Score the ARIMA + VAR average over the last 48 months. A new CPI
+      # release adds a newly scorable month, so it runs on the same trigger
+      # as the CPI backtests (or when the workflow is started manually).
+      - name: Backtest the ARIMA + VAR average
+        if: steps.cpi_diff.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: python src/combined_backtest.py
+
+      # Plain-English AI summary of the latest numbers (GitHub Models, using the
+      # built-in token). It skips itself when the numbers have not changed.
+      - name: Write AI summary
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python src/ai_summary.py
 
       - name: Commit and push if data changed
         run: |
