@@ -193,8 +193,19 @@ def ask(model: str, facts: list[dict], token: str, feedback: str | None = None) 
         timeout=TIMEOUT,
     )
     response.raise_for_status()
-    text = response.json()["choices"][0]["message"]["content"]
-    return json.loads(text)
+    try:
+        text = response.json()["choices"][0]["message"]["content"] or ""
+    except (ValueError, KeyError, IndexError) as error:
+        raise ValueError(f"unexpected reply from GitHub Models: {response.text[:300]!r}") from error
+    return parse_json(text)
+
+
+def parse_json(text: str) -> dict:
+    """Read the AI's JSON, even if it is wrapped in ```json ... ``` or has extra words around it."""
+    start, end = text.find("{"), text.rfind("}")
+    if start == -1 or end < start:
+        raise ValueError(f"no JSON in the AI's answer: {text[:300]!r}")
+    return json.loads(text[start : end + 1])
 
 
 # ---------------------------------------------------------------------------
