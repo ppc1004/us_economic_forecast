@@ -54,6 +54,7 @@ A GitHub Actions job runs every day. It refreshes every series, re-runs the CPI 
   - *Rolling-origin backtest*: over the last 24 months the model is re-fit on data available at the time and forecasts one month ahead, compared with a naive "no change" benchmark (MAE, RMSE, per-month errors).
   - *Model competition*: over 48 months, ARIMA is compared with naive, ARIMAX (plus last month's energy and core inflation) and gradient-boosted trees (scikit-learn). Differences are tested with the Diebold-Mariano test, using the Harvey-Leybourne-Newbold small-sample correction.
   - *Horizon backtest*: 48 forecast origins, each scored at 1–12 months ahead, with the share of outcomes that fell inside the 95% interval.
+  - *Combined backtest*: the published ARIMA + VAR average is scored the same way (48 origins, 1–12 months ahead) for CPI inflation and the Fed funds rate, next to ARIMA alone, VAR alone and "no change" (`src/combined_backtest.py`, `data/combined_backtest.csv`).
   - *Live archive*: each published forecast is stored with its data vintage and scored when the actual CPI print arrives.
 - **CPI categories and weights.** About 160 CPI-U categories (U.S. city average, not seasonally adjusted) from the BLS time-series files, organised in the BLS hierarchy. Weights are BLS relative importance, December 2025 (`data/cpi_weights.csv`). Contribution to inflation ≈ weight × 12-month change.
 - **PCE.** PCE and core PCE price indexes and 80+ categories from BEA NIPA tables 2.4.4U (prices) and 2.4.5U (spending); weights are each category's share of nominal spending in the latest month. ARIMA order chosen by AIC; 48-origin horizon backtest.
@@ -80,6 +81,7 @@ src/
   extra_forecast.py      ARIMA forecasts of core CPI and unemployment
   var_forecast.py        VAR forecasts of rates, all four inflation measures and unemployment
   combine_forecast.py    half ARIMA, half VAR average
+  combined_backtest.py   1–12 month accuracy of ARIMA, VAR and their average vs "no change" (CPI, Fed funds)
   gdp_forecast.py        GDP growth forecast (ARIMA and VAR, averaged)
   ai_summary.py          plain-English summary written by an AI model (GitHub Models), every number checked against the data
   make_share_image.py    social preview card
