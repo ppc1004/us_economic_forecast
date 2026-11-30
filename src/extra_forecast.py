@@ -24,10 +24,10 @@ from pathlib import Path
 import pandas as pd
 from statsmodels.tsa.arima.model import ARIMA
 
-from data_utils import load_extra_yoy
-from horizon_backtest import HORIZON
 import pce_forecast
 import rates_forecast
+from data_utils import load_extra_yoy
+from horizon_backtest import HORIZON
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 DATA_PATH = DATA_DIR / "extra_series.csv"
