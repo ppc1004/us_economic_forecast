@@ -90,7 +90,10 @@ jobs:
       - name: Forecast interest rates
         continue-on-error: true
         run: python src/rates_forecast.py
-        
+      - name: Forecast core CPI and unemployment (ARIMA)
+        continue-on-error: true
+        run: python src/extra_forecast.py
+
       - name: Forecast with VAR model
         continue-on-error: true
         run: python src/var_forecast.py
