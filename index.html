@@ -2110,10 +2110,10 @@
     const countAttr = (v, d, suf='%', pre='', from=0) => okN(v) ? ` data-count="${v.toFixed(d)}" data-dec="${d}" data-suf="${suf}" data-pre="${pre}" data-from="${from}"` : '';
     const ffR = rate('fed_funds'), tenR = rate('gs10');
     const heroStats = [
-      {l:'Inflation now', v:pct(latest.yoy), c:countAttr(latest.yoy,1), s: prev && okN(prev.yoy) ? (Math.abs(latest.yoy-prev.yoy)<0.05 ? `Same as last month (${pct(prev.yoy)})` : `${latest.yoy>prev.yoy?'Up':'Down'} from ${pct(prev.yoy)} last month`) : fmtMonthLong(latest.date), href:'#forecast'},
-      {l:'Projected next year', v:last12?pct(last12.mean):'—', c:last12?countAttr(last12.mean,1):'', s:last12?`Forecast for ${fmtMonth(last12.date)}`:'Pending', href:'#forecast'},
-      {l:'Fed interest rate', v:ffR?pct(ffR.last.v,2):'—', c:ffR?countAttr(ffR.last.v,2):'', s:fc12(ffR)?`Projected next year: ${pct(fc12(ffR).mean,2)}`:'Set by the Federal Reserve', href:'#fed'},
-      {l:'$100 a year ago', v:okN(latest.yoy)?usd(100*(1+latest.yoy/100)):'—', c:okN(latest.yoy)?countAttr(100*(1+latest.yoy/100),2,'','$',100):'', s:'is what it costs today', href:'#money'},
+      {l:'Prices vs. a year ago', v:pct(latest.yoy), c:countAttr(latest.yoy,1), s: prev && okN(prev.yoy) ? (Math.abs(latest.yoy-prev.yoy)<0.05 ? `Same as last month (${pct(prev.yoy)})` : `Last month it was ${pct(prev.yoy)}`) : fmtMonthLong(latest.date), href:'#forecast'},
+      {l:'Prices a year from now', v:last12?pct(last12.mean):'—', c:last12?countAttr(last12.mean,1):'', s:last12?`Expected to be this much higher by ${fmtMonth(last12.date)}`:'Pending', href:'#forecast'},
+      {l:'Fed interest rate', v:ffR?pct(ffR.last.v,2):'—', c:ffR?countAttr(ffR.last.v,2):'', s:fc12(ffR)?`Expected a year from now: ${pct(fc12(ffR).mean,2)}`:'Set by the Federal Reserve', href:'#fed'},
+      {l:'What $100 bought a year ago', v:okN(latest.yoy)?usd(100*(1+latest.yoy/100)):'—', c:okN(latest.yoy)?countAttr(100*(1+latest.yoy/100),2,'','$',100):'', s:'Costs this much today', href:'#money'},
     ];
     const heroHTML = `
       <div class="ov-hero">
