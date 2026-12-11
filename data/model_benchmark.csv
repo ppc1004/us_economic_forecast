@@ -1,5 +1,5 @@
 model,label,n,mae,rmse,mae_vs_naive_pct,dm_stat,dm_pvalue,dm_pvalue_vs_arima
-naive,Naive (no change),48,0.2855,0.3879,0.0,,,
-arima,"ARIMA(1,0,2)",48,0.2686,0.3555,-5.92,-1.303,0.1988,
-arimax,"ARIMAX (+ energy, core)",48,0.2709,0.3579,-5.11,-1.059,0.295,0.6092
-gbm,Gradient boosting,48,0.239,0.3255,-16.28,-1.271,0.21,0.4178
+naive,Naive (no change),48,0.2768,0.3782,0.0,,,
+arima,"ARIMA(1,0,2)",48,0.2661,0.3529,-3.86,-1.025,0.3106,
+arimax,"ARIMAX (+ energy, core)",48,0.2689,0.356,-2.85,-0.792,0.4321,0.5189
+gbm,Gradient boosting,48,0.245,0.3314,-11.49,-0.961,0.3415,0.5577
